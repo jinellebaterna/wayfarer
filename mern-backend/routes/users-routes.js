@@ -19,6 +19,8 @@ router.post(
   usersControllers.signup,
 );
 router.post("/login", usersControllers.login);
+router.post("/forgot-password", usersControllers.forgotPassword);
+router.post("/reset-password/:token", usersControllers.resetPassword);
 
 router.patch(
   "/:uid",

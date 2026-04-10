@@ -1,4 +1,5 @@
 import { useState, useContext } from "react";
+import { Link } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import Card from "../shared/card/card";
 import Input from "../shared/input/input";
@@ -156,6 +157,14 @@ const Auth = () => {
           <Button type="submit" disabled={!formState.isValid}>
             {isLoginMode ? "LOGIN" : "SIGNUP"}
           </Button>
+          {isLoginMode && (
+            <Link
+              to="/forgot-password"
+              style={{ display: "block", marginTop: "0.75rem", fontSize: "0.85rem", textAlign: "center" }}
+            >
+              Forgot password?
+            </Link>
+          )}
         </form>
         <Button inverse onClick={switchModeHandler}>
           SWITCH TO {isLoginMode ? "SIGNUP" : "LOGIN"}

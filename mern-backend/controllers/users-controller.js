@@ -1,7 +1,9 @@
 const fs = require("fs");
+const crypto = require("crypto");
 const { validationResult } = require("express-validator");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const nodemailer = require("nodemailer");
 
 const User = require("../models/user");
 const Place = require("../models/place");
@@ -919,6 +921,110 @@ const deleteCountryComment = async (req, res, next) => {
 
   res.status(200).json({ message: "Comment deleted." });
 };
+
+const forgotPassword = async (req, res, next) => {
+  const { email } = req.body;
+
+  let user;
+  try {
+    user = await User.findOne({ email });
+  } catch (err) {
+    return next(new HttpError("Something went wrong, please try again.", 500));
+  }
+
+  // Don't reveal whether the email exists
+  if (!user) {
+    return res.json({ message: "If that email is registered, a reset link has been sent." });
+  }
+
+  const token = crypto.randomBytes(32).toString("hex");
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+  user.resetToken = hashedToken;
+  user.resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
+  try {
+    await user.save();
+  } catch (err) {
+    return next(new HttpError("Something went wrong, please try again.", 500));
+  }
+
+  const resetUrl = `http://localhost:5173/reset-password/${token}`;
+
+  let previewUrl;
+  try {
+    const testAccount = await nodemailer.createTestAccount();
+    const transporter = nodemailer.createTransport({
+      host: "smtp.ethereal.email",
+      port: 587,
+      auth: { user: testAccount.user, pass: testAccount.pass },
+    });
+
+    const info = await transporter.sendMail({
+      from: "Wayfarer <noreply@wayfarer.dev>",
+      to: email,
+      subject: "Reset your Wayfarer password",
+      html: `<p>Click <a href="${resetUrl}">here</a> to reset your password. This link expires in 1 hour.</p>`,
+    });
+
+    previewUrl = nodemailer.getTestMessageUrl(info);
+    console.log("📧 Password reset email preview:", previewUrl);
+  } catch (_) {
+    console.log("📧 Password reset link (email failed):", resetUrl);
+  }
+
+  res.json({
+    message: "If that email is registered, a reset link has been sent.",
+    previewUrl: previewUrl || null,
+  });
+};
+
+const resetPassword = async (req, res, next) => {
+  const { token } = req.params;
+  const { newPassword } = req.body;
+
+  if (!newPassword || newPassword.length < 6) {
+    return next(new HttpError("Password must be at least 6 characters.", 422));
+  }
+
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+  let user;
+  try {
+    user = await User.findOne({
+      resetToken: hashedToken,
+      resetTokenExpiry: { $gt: new Date() },
+    });
+  } catch (err) {
+    return next(new HttpError("Something went wrong, please try again.", 500));
+  }
+
+  if (!user) {
+    return next(new HttpError("Invalid or expired reset link.", 400));
+  }
+
+  let hashedPassword;
+  try {
+    hashedPassword = await bcrypt.hash(newPassword, 12);
+  } catch (err) {
+    return next(new HttpError("Something went wrong, please try again.", 500));
+  }
+
+  user.password = hashedPassword;
+  user.resetToken = null;
+  user.resetTokenExpiry = null;
+
+  try {
+    await user.save();
+  } catch (err) {
+    return next(new HttpError("Something went wrong, please try again.", 500));
+  }
+
+  res.json({ message: "Password reset successful. You can now log in." });
+};
+
+exports.forgotPassword = forgotPassword;
+exports.resetPassword = resetPassword;
 
 exports.followUser = followUser;
 exports.unfollowUser = unfollowUser;

@@ -6,6 +6,8 @@ import UserCountries from "./components/user-countries/user-countries";
 import UserWishlist from "./components/user-wishlist/user-wishlist";
 import ScratchMap from "./components/scratch-map/scratch-map";
 import Auth from "./components/auth/auth";
+import ForgotPassword from "./components/auth/forgot-password";
+import ResetPassword from "./components/auth/reset-password";
 import Navigation from "./components/shared/navigation/navigation";
 import Profile from "./components/profile/profile";
 import { AuthContext } from "./components/context/auth-context";
@@ -186,6 +188,8 @@ const App = () => {
                       !isLoggedIn ? <Auth /> : <Navigate to="/" replace />
                     }
                   />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password/:token" element={<ResetPassword />} />
                   <Route
                     path="*"
                     element={
