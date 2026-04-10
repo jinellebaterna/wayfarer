@@ -1,0 +1,132 @@
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links li {
+  margin: 0;
+}
+
+.nav-links a {
+  border: 1px solid transparent;
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links a:hover,
+.nav-links a:active,
+.nav-links a.active {
+  background: var(--secondary-color);
+  border-color: var(--nav-hover-text);
+  color: var(--nav-hover-text);
+}
+
+.nav-links button {
+  cursor: pointer;
+  border: 1px solid var(--nav-hover-text);
+  color: var(--nav-hover-text);
+  background: transparent;
+  padding: 0.5rem;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nav-links button:focus {
+  outline: none;
+}
+
+.nav-links button:hover,
+.nav-links button:active {
+  background: var(--nav-hover-text);
+  color: var(--nav-bg);
+}
+
+@media (min-width: 1024px) {
+  .nav-links {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .nav-links li {
+    margin: 0;
+  }
+
+  .nav-links a {
+    color: var(--nav-text);
+    text-decoration: none;
+  }
+
+  .nav-links button {
+    border: 1px solid var(--nav-text);
+    color: var(--nav-text);
+    background: transparent;
+  }
+
+  .nav-links button:hover,
+  .nav-links button:active {
+    background: var(--nav-hover-bg);
+    color: var(--nav-hover-text);
+  }
+}
+
+.avatar-menu {
+  position: relative;
+}
+
+.avatar-btn {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.avatar-nav {
+  border: 2px solid var(--nav-text);
+}
+
+.avatar-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--card-background);
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  min-width: 140px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.avatar-dropdown li button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--text-color);
+  font: inherit;
+}
+
+.avatar-dropdown li button:hover {
+  background: var(--secondary-color);
+  color: var(--nav-hover-text);
+}

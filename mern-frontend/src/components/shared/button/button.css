@@ -1,0 +1,64 @@
+.button {
+  font: inherit;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  background: var(--primary-color);
+  color: var(--button-text);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:hover,
+.button:active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--button-text);
+}
+
+.button--inverse {
+  background: transparent;
+  color: var(--primary-color);
+}
+
+.button--inverse:hover,
+.button--inverse:active {
+  color: var(--button-text);
+  background: var(--primary-color);
+}
+
+.button--danger {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.button--danger:hover,
+.button--danger:active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.button:disabled,
+.button:hover:disabled,
+.button:active:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  border-color: var(--disabled-bg);
+  cursor: not-allowed;
+}
+
+.button--small {
+  font-size: 0.8rem;
+}
+
+.button--big {
+  font-size: 1.5rem;
+}

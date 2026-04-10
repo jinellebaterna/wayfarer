@@ -1,0 +1,509 @@
+.home {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.home--guest {
+  text-align: center;
+  padding: 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.home--guest h1 {
+  font-size: 2rem;
+}
+
+.home--guest button {
+  padding: 0.75rem 2rem;
+  background: var(--primary-color);
+  color: var(--button-text);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.home__header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.home__search {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  background: var(--background-color);
+  color: var(--text-color);
+  width: 220px;
+}
+
+.home__search:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.home__empty {
+  text-align: center;
+  opacity: 0.5;
+  padding: 3rem 0;
+}
+
+.home__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.traveler-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card-background);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 1px 4px var(--shadow-color);
+}
+
+.traveler-card__info {
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.traveler-card__name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.traveler-card__meta {
+  font-size: 0.8rem;
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+.traveler-card__follow {
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid var(--primary-color);
+  background: var(--primary-color);
+  color: var(--button-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.traveler-card__follow--following {
+  background: transparent;
+  color: var(--primary-color);
+}
+
+.traveler-card__follow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.home__hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.home__hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.home__hero p {
+  font-size: 1.1rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.home__hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.home__hero-btn {
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+}
+
+.home__hero-btn--primary {
+  background: var(--primary-color);
+  color: var(--button-text);
+}
+
+.home__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.home__feature {
+  background: var(--card-background);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 1px 4px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home__feature-icon {
+  font-size: 2rem;
+}
+
+.home__feature h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-color);
+}
+
+.home__feature p {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.65;
+  margin: 0;
+}
+
+.home__cta {
+  text-align: center;
+  background: var(--primary-color);
+  color: var(--button-text);
+  padding: 4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.home__cta h2 {
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.home__cta p {
+  opacity: 0.85;
+  margin: 0;
+}
+
+.home__cta .home__hero-btn--primary {
+  background: var(--card-background);
+  color: var(--primary-color);
+}
+
+.home__footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.5;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.home__stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--light-gray);
+  border-bottom: 1px solid var(--light-gray);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.home__stat {
+  text-align: center;
+}
+
+.home__stat strong {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.home__stat span {
+  font-size: 0.85rem;
+  color: var(--text-color);
+  opacity: 0.65;
+}
+
+.traveler-card__flags {
+  display: flex;
+  gap: 2px;
+  font-size: 1.1rem;
+  min-height: 1.5rem;
+}
+
+.traveler-card__flags-more {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.5;
+  align-self: center;
+}
+
+.traveler-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.traveler-card__map-btn {
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid var(--light-gray);
+  background: transparent;
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.traveler-card__map-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.traveler-card__followers-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  padding: 0;
+}
+
+.traveler-card__followers-btn:hover {
+  opacity: 1;
+  color: var(--primary-color);
+}
+
+.home__features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 4rem 2rem;
+}
+
+@media (max-width: 1024px) {
+  .home__features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .home__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home__hero {
+  text-align: center;
+  padding: 6rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.home__hero h1 {
+  font-size: 3rem;
+}
+
+.home__hero p {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .home__hero {
+    padding: 3rem 1.5rem;
+  }
+
+  .home__hero h1 {
+    font-size: 2rem;
+  }
+
+  .home__hero p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .home__hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home__hero-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+.home__feature {
+  background: var(--card-background);
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.home__feature-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  .home__feature {
+    padding: 1.5rem;
+  }
+}
+
+.home__cta {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+@media (max-width: 600px) {
+  .home__cta h2 {
+    font-size: 1.6rem;
+  }
+
+  .home__cta p {
+    font-size: 1rem;
+  }
+}
+
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.onboarding-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  color: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  flex-wrap: wrap;
+}
+
+.onboarding-banner__icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.onboarding-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.onboarding-banner__text strong {
+  font-size: 1rem;
+}
+
+.onboarding-banner__cta {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.onboarding-banner__cta:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.onboarding-banner__close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.onboarding-banner__close:hover {
+  color: #fff;
+}
+
+.traveler-card__follow--following {
+  background: var(--light-gray);
+  border-color: var(--light-gray);
+  color: var(--text-color);
+}
+
+.traveler-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
