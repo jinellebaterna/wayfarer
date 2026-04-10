@@ -1,7 +1,7 @@
 import React, { useReducer, useEffect } from "react";
 
 import { validate } from "../../../utils/validators";
-import "./Input.css";
+import "./input.css";
 
 const inputReducer = (state, action) => {
   switch (action.type) {
