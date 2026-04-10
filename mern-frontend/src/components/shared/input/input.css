@@ -55,6 +55,33 @@
   background: var(--input-bg);
 }
 
+.input-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-password-wrapper input {
+  padding-right: 2.5rem;
+}
+
+.input-password-toggle {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: var(--light-gray);
+  display: flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.input-password-toggle:hover {
+  color: var(--text-color);
+}
+
 /* Dark theme specific adjustments */
 :root[data-theme='dark'] .form-control input:focus,
 :root[data-theme='dark'] .form-control textarea:focus {
