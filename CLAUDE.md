@@ -24,7 +24,7 @@ MongoDB must be running locally at `mongodb://localhost:27017/mern-project`.
 
 ## Architecture Overview
 
-This is **Wayfarer**, a travel tracking & social MERN app. The two apps are fully decoupled — the frontend calls the backend REST API.
+This is **Viaggio**, a travel tracking & social MERN app. The two apps are fully decoupled — the frontend calls the backend REST API.
 
 ### Backend (`mern-backend/`)
 - **Entry**: `app.js` — Express setup, CORS, routes, MongoDB connection

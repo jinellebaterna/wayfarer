@@ -961,9 +961,9 @@ const forgotPassword = async (req, res, next) => {
     });
 
     const info = await transporter.sendMail({
-      from: "Wayfarer <noreply@wayfarer.dev>",
+      from: "Viaggio <noreply@wayfarer.dev>",
       to: email,
-      subject: "Reset your Wayfarer password",
+      subject: "Reset your Viaggio password",
       html: `<p>Click <a href="${resetUrl}">here</a> to reset your password. This link expires in 1 hour.</p>`,
     });
 

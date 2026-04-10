@@ -28,10 +28,10 @@ const renderNav = () =>
   );
 
 describe("Navigation", () => {
-  // Renders the Wayfarer title link.
+  // Renders the Viaggio title link.
   it("renders the app title", () => {
     renderNav();
-    expect(screen.getByText("Wayfarer")).toBeInTheDocument();
+    expect(screen.getByText("Viaggio")).toBeInTheDocument();
   });
 
   // Renders the hamburger menu button.

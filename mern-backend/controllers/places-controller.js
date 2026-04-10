@@ -66,7 +66,7 @@ const createPlace = async (req, res, next) => {
   try {
     const geoRes = await fetch(
       `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=1`,
-      { headers: { "User-Agent": "Wayfarer/1.0" } }
+      { headers: { "User-Agent": "Viaggio/1.0" } }
     );
     const geoData = await geoRes.json();
     if (geoData.length) {
@@ -149,7 +149,7 @@ const updatePlace = async (req, res, next) => {
     try {
       const geoRes = await fetch(
         `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=1`,
-        { headers: { "User-Agent": "Wayfarer/1.0" } }
+        { headers: { "User-Agent": "Viaggio/1.0" } }
       );
       const geoData = await geoRes.json();
       if (geoData.length) {

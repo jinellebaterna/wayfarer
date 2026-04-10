@@ -141,7 +141,7 @@ describe("HomeLoggedIn", () => {
   it("shows onboarding banner when new user flag is set", () => {
     localStorage.setItem("wayfarer_new_user", "true");
     render(<HomeLoggedIn />, { wrapper });
-    expect(screen.getByText("Welcome to Wayfarer!")).toBeInTheDocument();
+    expect(screen.getByText("Welcome to Viaggio!")).toBeInTheDocument();
   });
 
   // Dismissing the banner removes it from the DOM.
@@ -150,6 +150,6 @@ describe("HomeLoggedIn", () => {
     render(<HomeLoggedIn />, { wrapper });
     const closeBtn = screen.getByRole("button", { name: "✕" });
     await userEvent.click(closeBtn);
-    expect(screen.queryByText("Welcome to Wayfarer!")).not.toBeInTheDocument();
+    expect(screen.queryByText("Welcome to Viaggio!")).not.toBeInTheDocument();
   });
 });

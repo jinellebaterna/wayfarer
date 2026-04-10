@@ -67,6 +67,6 @@ describe("HomeGuest", () => {
   // Footer copyright must be visible.
   it("renders the footer", () => {
     renderGuest();
-    expect(screen.getByText(/2026 Wayfarer/)).toBeInTheDocument();
+    expect(screen.getByText(/2026 Viaggio/)).toBeInTheDocument();
   });
 });

@@ -65,7 +65,7 @@ const HomeGuest = () => {
       </div>
 
       <div className="home__cta">
-        <h2>Start Your Wayfarer Journey</h2>
+        <h2>Start Your Viaggio Journey</h2>
         <p>Track Every Country. Remember Every Story.</p>
         <button
           className="home__hero-btn home__hero-btn--primary"
@@ -76,7 +76,7 @@ const HomeGuest = () => {
       </div>
 
       <footer className="home__footer">
-        © 2026 Wayfarer — Track Every Country. Remember Every Story.
+        © 2026 Viaggio — Track Every Country. Remember Every Story.
       </footer>
     </>
   );

@@ -43,7 +43,7 @@ const HomeLoggedIn = () => {
         <div className="onboarding-banner">
           <span className="onboarding-banner__icon">🌍</span>
           <div className="onboarding-banner__text">
-            <strong>Welcome to Wayfarer!</strong>
+            <strong>Welcome to Viaggio!</strong>
             <span>Start by adding your first visited country.</span>
           </div>
           <button
