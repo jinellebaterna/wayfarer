@@ -123,7 +123,7 @@ exports[`HomeGuest > matches snapshot 1`] = `
     class="home__cta"
   >
     <h2>
-      Start Your Wayfarer Journey
+      Start Your Viaggio Journey
     </h2>
     <p>
       Track Every Country. Remember Every Story.
@@ -137,7 +137,7 @@ exports[`HomeGuest > matches snapshot 1`] = `
   <footer
     class="home__footer"
   >
-    © 2026 Wayfarer — Track Every Country. Remember Every Story.
+    © 2026 Viaggio — Track Every Country. Remember Every Story.
   </footer>
 </div>
 `;
