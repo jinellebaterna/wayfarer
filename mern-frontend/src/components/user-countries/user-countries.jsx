@@ -60,6 +60,7 @@ const UserCountries = () => {
   const [selectedContinent, setSelectedContinent] = useState(null);
   const [pendingCountry, setPendingCountry] = useState(null);
   const [view, setView] = useState("grid");
+  const [searchQuery, setSearchQuery] = useState("");
   const { error, setError, clearError } = useErrorHandler();
 
   const { data: viewedUser } = useQuery({
@@ -117,12 +118,16 @@ const UserCountries = () => {
     setSelectedContinent((prev) => (prev === continent ? null : continent));
   };
 
-  const displayedCountries = selectedContinent
-    ? localCountries.filter((c) => {
-        const found = COUNTRIES.find((a) => a.code === c.code);
-        return found?.continent === selectedContinent;
-      })
-    : localCountries;
+  const displayedCountries = localCountries.filter((c) => {
+    const matchesContinent = selectedContinent
+      ? COUNTRIES.find((a) => a.code === c.code)?.continent ===
+        selectedContinent
+      : true;
+    const matchesSearch = c.name
+      .toLowerCase()
+      .includes(searchQuery.toLowerCase());
+    return matchesContinent && matchesSearch;
+  });
 
   if (isLoading)
     return (
@@ -136,7 +141,7 @@ const UserCountries = () => {
       </div>
     );
 
-  const sortedForTimeline = [...countries].sort(
+  const sortedForTimeline = [...displayedCountries].sort(
     (a, b) =>
       new Date(b.visitedAt || b.addedAt) - new Date(a.visitedAt || a.addedAt)
   );
@@ -219,6 +224,23 @@ const UserCountries = () => {
           >
             <Clock size={16} />
           </button>
+        </div>
+        <div className="user-countries__filter-bar">
+          <input
+            type="text"
+            className="user-countries__search"
+            placeholder="Search countries..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button
+              className="user-countries__search-clear"
+              onClick={() => setSearchQuery("")}
+            >
+              &times;
+            </button>
+          )}
         </div>
       </div>
 

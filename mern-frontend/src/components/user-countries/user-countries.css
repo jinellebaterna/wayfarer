@@ -82,7 +82,6 @@
   color: var(--text-color);
 }
 
-
 .country-card__photos {
   position: relative;
   flex: 1;
@@ -841,4 +840,39 @@
   color: var(--text-color);
   opacity: 0.55;
   margin: 0;
+}
+
+.user-countries__filter-bar {
+  position: relative;
+  flex: 1;
+  min-width: 160px;
+}
+
+.user-countries__search {
+  width: 100%;
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  background: var(--card-background);
+  color: var(--text-color);
+  font-size: 0.85rem;
+}
+
+.user-countries__search:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.user-countries__search-clear {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
 }
