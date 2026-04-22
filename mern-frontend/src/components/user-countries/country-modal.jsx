@@ -106,8 +106,61 @@ const CountryModal = ({
   const likeMutation = useMutation({
     mutationFn: ({ code }) =>
       toggleLikeCountry({ userId: viewedUserId, code, token: auth.token }),
-    onSuccess: (data) => {
-      setCountry((prev) => ({ ...prev, likes: data.likes }));
+
+    onMutate: async ({ code }) => {
+      // Stop any in-flight refetches for this user's countries
+      await queryClient.cancelQueries({
+        queryKey: ["countries", viewedUserId],
+      });
+
+      // Snapshot the cache
+      const prevCountries = queryClient.getQueryData([
+        "countries",
+        viewedUserId,
+      ]);
+
+      // Figure out current like state before we toggle
+      const isLiked = (country.likes || []).includes(auth.userId);
+
+      // Update local component state immediately (what the modal displays)
+      setCountry((prev) => ({
+        ...prev,
+        likes: isLiked
+          ? prev.likes.filter((id) => id !== auth.userId) // unlike: remove me
+          : [...(prev.likes || []), auth.userId], // like: add me
+      }));
+
+      // Update the query cache too (so the countries grid reflects the change)
+      queryClient.setQueryData(["countries", viewedUserId], (old) =>
+        old?.map((c) =>
+          c.code === code
+            ? {
+                ...c,
+                likes: isLiked
+                  ? c.likes.filter((id) => id !== auth.userId)
+                  : [...(c.likes || []), auth.userId],
+              }
+            : c
+        )
+      );
+
+      return { prevCountries };
+    },
+
+    onError: (_err, variables, context) => {
+      // Restore the cache
+      queryClient.setQueryData(
+        ["countries", viewedUserId],
+        context.prevCountries
+      );
+      // Restore local modal state
+      const original = context.prevCountries?.find(
+        (c) => c.code === variables.code
+      );
+      if (original) setCountry((prev) => ({ ...prev, likes: original.likes }));
+    },
+
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["countries", viewedUserId] });
     },
   });
